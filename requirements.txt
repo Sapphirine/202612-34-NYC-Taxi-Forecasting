@@ -1,0 +1,10 @@
+# Full pipeline (Spark processing, models, analysis). Also needs Java 17 (module load java/17) and Python 3.11.
+pyspark==3.5.3
+pandas==3.1.1
+pyarrow==26.0.1
+numpy==2.4.6
+geopandas==1.2.0
+shapely==2.2.0
+pyogrio==0.13.0
+xgboost==3.2.0
+scikit-learn==1.9.1   # required by xgboost.spark

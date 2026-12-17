@@ -1,0 +1,29 @@
+{
+ "service": "uber",
+ "objective": "count:poisson",
+ "trees": 2625,
+ "val_mae": 8.511331177335066,
+ "candidates": [
+  {
+   "objective": "reg:squarederror",
+   "trees": 1474,
+   "val_mae": 8.566412617213933
+  },
+  {
+   "objective": "count:poisson",
+   "trees": 2625,
+   "val_mae": 8.511331177335066
+  },
+  {
+   "objective": "reg:tweedie",
+   "trees": 1338,
+   "val_mae": 8.533593016729771
+  },
+  {
+   "objective": "reg:absoluteerror",
+   "trees": 2641,
+   "val_mae": 8.580795607559354
+  }
+ ],
+ "minutes": 22.022880260149638
+}

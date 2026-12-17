@@ -1,0 +1,39 @@
+{
+ "service": "yellow",
+ "n_features": 42,
+ "lr": {
+  "regParam": 0.1,
+  "val_mae": 3.2324957902866465
+ },
+ "gbt": {
+  "target": "raw",
+  "depth": 6,
+  "trees": 359,
+  "val_mae": 3.0247038948766614
+ },
+ "gbt_candidates": [
+  {
+   "target": "raw",
+   "depth": 6,
+   "trees": 359,
+   "val_mae": 3.0247038948766614
+  },
+  {
+   "target": "raw",
+   "depth": 8,
+   "trees": 252,
+   "val_mae": 3.1085642580445083
+  },
+  {
+   "target": "log1p",
+   "depth": 6,
+   "trees": 303,
+   "val_mae": 3.0790028731841863
+  }
+ ],
+ "ensemble": {
+  "w_gbt": 0.7,
+  "val_mae": 2.9646975921592045
+ },
+ "minutes": 48.04708195924759
+}

@@ -1,0 +1,29 @@
+{
+ "service": "yellow",
+ "objective": "count:poisson",
+ "trees": 1579,
+ "val_mae": 2.779691633498856,
+ "candidates": [
+  {
+   "objective": "reg:squarederror",
+   "trees": 869,
+   "val_mae": 2.7998390992926163
+  },
+  {
+   "objective": "count:poisson",
+   "trees": 1579,
+   "val_mae": 2.779691633498856
+  },
+  {
+   "objective": "reg:tweedie",
+   "trees": 873,
+   "val_mae": 2.7888081112483722
+  },
+  {
+   "objective": "reg:absoluteerror",
+   "trees": 2720,
+   "val_mae": 2.8239375159706914
+  }
+ ],
+ "minutes": 16.37733243306478
+}

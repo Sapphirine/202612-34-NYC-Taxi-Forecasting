@@ -1,0 +1,837 @@
+<title>Next Hour, Every Zone</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column of sections with full-width figures; the explorer is a map + chart workbench.
+   Identity: NYC street-signage condensed type over cool asphalt neutrals; the three services keep fixed colors. */
+:root {
+  --bg: #f4f5f7; --surface: #ffffff; --surface-2: #eceef2; --ink: #14171c; --ink-2: #485060; --ink-3: #737b8a;
+  --line: #d8dce3; --accent: #e09a00; --accent-ink: #8a5b00;
+  --c-yellow: #eda100; --c-uber: #2a78d6; --c-lyft: #e87ba4; --c-crz: #eb6834; --c-other: #1baf7a; --c-violet: #6250d6;
+  --c-actual: #14171c; --map-0: #eef0f4; --map-line: rgba(20,23,28,.18); --band: rgba(42,120,214,.16);
+  --f-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px)); --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --maxw: 1180px; --radius: 6px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1216; --surface: #161a20; --surface-2: #1d222a; --ink: #e9ecf0; --ink-2: #b4bcc8; --ink-3: #8a93a1;
+  --line: #2b313a; --accent: #f2b233; --accent-ink: #f2b233;
+  --c-yellow: #e0a21a; --c-uber: #3987e5; --c-lyft: #e06a98; --c-crz: #e9733f; --c-other: #22b583; --c-violet: #9085e9;
+  --c-actual: #e9ecf0; --map-0: #232a34; --map-line: rgba(233,236,240,.14); --band: rgba(57,135,229,.22);
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1216; --surface: #161a20; --surface-2: #1d222a; --ink: #e9ecf0; --ink-2: #b4bcc8; --ink-3: #8a93a1;
+  --line: #2b313a; --accent: #f2b233; --accent-ink: #f2b233;
+  --c-yellow: #e0a21a; --c-uber: #3987e5; --c-lyft: #e06a98; --c-crz: #e9733f; --c-other: #22b583; --c-violet: #9085e9;
+  --c-actual: #e9ecf0; --map-0: #232a34; --map-line: rgba(233,236,240,.14); --band: rgba(57,135,229,.22);
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; letter-spacing: .005em; }
+h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); text-transform: uppercase; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); text-transform: uppercase; }
+h3 { font-size: 1.35rem; font-weight: 600; }
+p { margin: 0; max-width: 66ch; }
+.eyebrow { font-family: var(--f-mono); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.lede { font-size: 1.15rem; color: var(--ink-2); }
+.muted { color: var(--ink-3); }
+.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+b, strong { font-weight: 600; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* top band */
+.sign { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--bg); font-family: var(--f-display);
+  font-weight: 600; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; }
+.sign i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+header.hero { padding-block: 40px 28px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px; align-items: start; margin-top: 22px; }
+.hero-copy { display: grid; gap: 18px; min-width: 0; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; margin-top: 6px; }
+.stat .v { font-family: var(--f-display); font-size: 2.3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: .85rem; color: var(--ink-3); }
+figure { margin: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.mapfig { padding: 12px; display: grid; gap: 10px; min-width: 0; }
+.mapfig canvas { width: 100%; aspect-ratio: 1 / 0.92; max-width: 100%; display: block; }
+.clock { font-family: var(--f-display); font-size: 2.2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.row.between { justify-content: space-between; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface-2); flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; color: var(--ink-2); font: 500 .85rem var(--f-body); padding: 5px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 .85rem var(--f-body); padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.btn:hover { border-color: var(--ink-3); }
+.legend { display: flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--ink-3); }
+.legend .ramp { height: 8px; width: 120px; border-radius: 4px; }
+
+/* sticky nav */
+nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+nav.toc .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-block: 6px; }
+nav.toc a { font: 600 .9rem var(--f-display); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; padding: 6px 10px; border-radius: 4px; white-space: nowrap; }
+nav.toc a.on, nav.toc a:hover { color: var(--ink); background: var(--surface-2); }
+
+section { padding-block: 64px 8px; scroll-margin-top: 52px; }
+.sec-head { display: grid; gap: 12px; margin-bottom: 26px; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.card { padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.25rem; }
+.kpi { font-family: var(--f-display); font-size: 2.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.chart { width: 100%; min-width: 0; position: relative; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { fill: var(--ink-3); font: 12px var(--f-body); }
+.chart .lab { fill: var(--ink-2); font-weight: 500; }
+.chart .val { fill: var(--ink); font: 500 12px var(--f-mono); }
+.chart .grid line { stroke: var(--line); }
+.chart .axis path, .chart .axis line { stroke: var(--line); }
+.figcap { font-size: .85rem; color: var(--ink-3); margin-top: 8px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: .8rem; box-shadow: 0 4px 16px rgba(0,0,0,.12); z-index: 5; min-width: 150px; color: var(--ink); }
+.tip .t { font-family: var(--f-mono); font-size: .75rem; color: var(--ink-3); margin-bottom: 4px; }
+.tip .r { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.tip .r span:first-child { display: inline-flex; gap: 6px; align-items: center; }
+
+/* pipeline */
+ol.pipe { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; counter-reset: s; }
+ol.pipe li { padding: 14px; display: grid; gap: 6px; align-content: start; position: relative; transition: border-color .4s, transform .4s; min-width: 0; }
+ol.pipe li::before { counter-increment: s; content: counter(s); font: 600 .78rem var(--f-mono); color: var(--ink-3); }
+ol.pipe li .big { font-family: var(--f-display); font-weight: 700; font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+ol.pipe li .what { font-weight: 600; font-size: .95rem; }
+ol.pipe li .how { font-size: .8rem; color: var(--ink-3); }
+ol.pipe li.lit { border-color: var(--accent); transform: translateY(-2px); }
+.tag { display: inline-block; font: 500 .72rem var(--f-mono); padding: 1px 6px; border-radius: 3px; background: var(--surface-2); color: var(--ink-2); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .78rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+td.n { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.scroll-x { overflow-x: auto; }
+.callout { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; color: var(--ink-2); }
+
+/* explorer */
+#explore { padding-bottom: 40px; }
+.ex-controls { display: grid; gap: 10px; padding: 14px; }
+.ex-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; margin-top: 16px; }
+.ex-map { padding: 10px; position: relative; min-width: 0; }
+.ex-map canvas { width: 100%; aspect-ratio: 1 / 1; display: block; cursor: pointer; touch-action: manipulation; }
+.ex-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.ex-chart { padding: 14px; min-width: 0; }
+.ex-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ex-stats .card { padding: 12px; }
+.ex-stats .v { font-family: var(--f-display); font-size: 1.8rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.ex-stats .l { font-size: .78rem; color: var(--ink-3); }
+label.ctl { display: grid; gap: 4px; font-size: .78rem; color: var(--ink-3); }
+select, input[type=date] { font: 500 .9rem var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 0; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.chk { display: inline-flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--ink-2); cursor: pointer; }
+.chip { border: 1px dashed var(--line); background: transparent; color: var(--ink-2); font: 500 .8rem var(--f-body); padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.chip:hover { border-style: solid; color: var(--ink); }
+.zone-title { font-family: var(--f-display); font-size: 1.7rem; font-weight: 700; line-height: 1.05; }
+footer { padding-block: 48px 64px; color: var(--ink-3); font-size: .9rem; border-top: 1px solid var(--line); margin-top: 48px; }
+footer .cols3 { gap: 24px; }
+.loading { color: var(--ink-3); font-size: .9rem; padding: 20px; }
+
+@media (max-width: 960px) {
+  .hero-grid, .ex-grid { grid-template-columns: minmax(0, 1fr); }
+  ol.pipe { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .cols, .cols3 { grid-template-columns: minmax(0, 1fr); }
+  ol.pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ex-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section { padding-block: 44px 4px; }
+  .stat .v { font-size: 1.9rem; }
+  .kpi { font-size: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="sign"><i></i>EECS E6893 · Big Data Analytics</span>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Next hour,<br>every zone</h1>
+        <p class="lede">Where will New Yorkers get into a Yellow Taxi, an Uber or a Lyft in the next hour? We processed three years of NYC trip records with Apache Spark and forecast hourly pickups for each of the city's 263 taxi zones.</p>
+        <div class="stats">
+          <div class="stat"><div class="v" id="st-trips">844M</div><div class="l">trip records processed</div></div>
+          <div class="stat"><div class="v">263</div><div class="l">TLC taxi zones</div></div>
+          <div class="stat"><div class="v">3</div><div class="l">services: Yellow Taxi · Uber · Lyft</div></div>
+          <div class="stat"><div class="v" id="st-gain">–</div><div class="l">lower error than "same hour last week"</div></div>
+        </div>
+        <p class="muted" style="font-size:.9rem">Forecast target: completed pickups per zone and hour (riders who never found a car are not in the data).</p>
+      </div>
+      <figure class="panel mapfig" aria-label="Animated map of average pickups by hour">
+        <div class="row between">
+          <div><div class="eyebrow" id="hero-day-label">Average weekday, 2024</div><div class="clock" id="hero-clock">08:00</div></div>
+          <div class="row">
+            <div class="seg" id="hero-svc" role="group" aria-label="Service"></div>
+            <button class="btn" id="hero-play" type="button" aria-label="Pause animation">❚❚ Pause</button>
+          </div>
+        </div>
+        <canvas id="hero-map" role="img" aria-label="Map of NYC taxi zones colored by pickups"></canvas>
+        <div class="row between">
+          <div class="seg" id="hero-day" role="group" aria-label="Day type"></div>
+          <div class="legend"><span>fewer</span><span class="ramp" id="hero-ramp"></span><span>more pickups</span></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#problem">Problem</a><a href="#data">Data</a><a href="#method">Method</a><a href="#results">Results</a>
+  <a href="#cross">Cross-platform</a><a href="#policy">Congestion pricing</a><a href="#scale">Scalability</a><a href="#explore">Explore</a>
+</div></nav>
+
+<main>
+<section id="problem"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">The problem</span><h2>Empty cars in the wrong place</h2>
+    <p class="lede">A driver who knows that Midtown will be busy at 5 pm and the Bronx quiet can reposition before riders start waiting. We forecast, one hour ahead, how many pickups each zone will see for each service.</p></div>
+  <div class="cols3">
+    <div class="panel card"><span class="eyebrow">Hard part 1</span><h3>Every zone has its own rhythm</h3><p class="muted">Airports follow flight banks, Midtown follows commuters, Williamsburg peaks after midnight on Saturdays. Volumes range from zero to over a thousand pickups an hour.</p></div>
+    <div class="panel card"><span class="eyebrow">Hard part 2</span><h3>Rhythms break</h3><p class="muted">Thanksgiving, New Year's Eve, storms, and on 5 January 2025 a new congestion toll for Manhattan south of 60th Street.</p></div>
+    <div class="panel card"><span class="eyebrow">Hard part 3</span><h3>The data is big and messy</h3><p class="muted">Three years of trip-level records from two different TLC schemas, with bad timestamps, unknown zones and voided fares.</p></div>
+  </div>
+</div></section>
+
+<section id="data"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">The data</span><h2>Every trip, 2023 – 2025</h2>
+    <p class="lede">Public trip records from the NYC Taxi &amp; Limousine Commission: Yellow Taxi trips and High-Volume For-Hire trips (Uber and Lyft), joined with the official taxi-zone map, hourly weather and the holiday calendar.</p></div>
+  <div class="cols">
+    <div class="panel card">
+      <span class="eyebrow">Volume</span><div class="kpi" id="cnt-trips" data-count="0">843,752,700</div>
+      <p class="muted"><span id="raw-gb">19</span> GB of Parquet across <span id="n-files">72</span> monthly files. Spark cleans and aggregates all of it in about a minute and a half.</p>
+      <div class="chart" id="chart-years" style="margin-top:8px"></div>
+      <p class="figcap">Completed trips per year by service (millions). Uber carries most of the market.</p>
+    </div>
+    <div class="grid" style="display:grid;gap:18px;align-content:start;min-width:0">
+      <div class="panel card"><span class="eyebrow">Variety</span><h3>Five sources, two trip schemas</h3><p class="muted">Yellow and HVFHV files name and type their columns differently, so each month is read on its own and mapped onto one schema. Zone polygons give the map and the neighbor graph; Open-Meteo gives hourly weather.</p></div>
+      <div class="panel card"><span class="eyebrow">Velocity</span><h3>Monthly batches, hourly replay</h3><p class="muted">TLC publishes monthly with a two-month lag, so the system is batch: new months are ingested and models retrained monthly. The explorer below replays held-out hours as if they were live.</p></div>
+      <div class="panel card"><span class="eyebrow">Veracity</span><h3><span id="clean-pct">99.6%</span> of records kept</h3><div class="chart" id="chart-clean"></div><p class="figcap">Records removed by the first rule they fail. We also found days missing from the published files (Yellow Taxi, 21–24 Sep 2023); weeks that touch them are excluded from year-over-year comparisons.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">The method</span><h2>One Spark pipeline, end to end</h2>
+    <p class="lede">Raw trips become a complete zone × hour × service grid, then features that only look backwards in time, then models trained and compared on the same data.</p></div>
+  <ol class="pipe" id="pipe">
+    <li class="panel"><span class="what">Ingest</span><span class="big" id="p-files">72</span><span class="how">monthly Parquet files, two schemas unified</span></li>
+    <li class="panel"><span class="what">Clean</span><span class="big" id="p-trips">844M</span><span class="how">trips checked against 7 rules</span></li>
+    <li class="panel"><span class="what">Aggregate</span><span class="big" id="p-grid">20.8M</span><span class="how">zone × hour × service rows, empty hours filled with 0</span></li>
+    <li class="panel"><span class="what">Features</span><span class="big" id="p-feat">4.6M</span><span class="how">zone-hour rows, built with Spark window functions</span></li>
+    <li class="panel"><span class="what">Models</span><span class="big">6</span><span class="how">3 baselines, MLlib LR &amp; GBT, XGBoost on Spark</span></li>
+    <li class="panel"><span class="what">Serve</span><span class="big">1</span><span class="how">this page: forecasts, intervals, analysis</span></li>
+  </ol>
+  <div class="cols" style="margin-top:22px">
+    <div class="panel card"><span class="eyebrow">What the model sees at hour t (all known before t)</span>
+      <div class="scroll-x"><table>
+        <tr><th>Group</th><th>Features</th></tr>
+        <tr><td>Own history</td><td>pickups 1, 2, 3, 24, 168, 336 h ago; rolling means over 3 / 24 / 168 h; same-hour mean of the last 2 and 4 weeks; last-24 h level vs a week earlier</td></tr>
+        <tr><td>Calendar</td><td>hour, day of week, weekend, federal holiday, special days</td></tr>
+        <tr><td>Zone profile</td><td>training-period average for the zone and for its hour of week</td></tr>
+        <tr><td>Neighbors</td><td>pickups in adjacent zones 1, 24, 168 h ago</td></tr>
+        <tr><td>Other platforms</td><td>the other two services' recent pickups, shocks and Uber/Lyft wait times</td></tr>
+        <tr><td>Weather</td><td>temperature, rain, snow in the previous hour</td></tr>
+      </table></div></div>
+    <div class="panel card"><span class="eyebrow">What we compare</span>
+      <div class="scroll-x"><table>
+        <tr><th>Model</th><th>Idea</th></tr>
+        <tr><td>Historical average</td><td>mean for this zone, weekday and hour in Jan–Aug 2024</td></tr>
+        <tr><td>Same hour last week</td><td>copy the count from 168 hours earlier</td></tr>
+        <tr><td>Trend-adjusted last week</td><td>last week's count × how the last 24 h compare with a week earlier</td></tr>
+        <tr><td>Linear regression <span class="tag">MLlib</span></td><td>linear in all features, zone / hour / weekday one-hot</td></tr>
+        <tr><td>Gradient-boosted trees <span class="tag">MLlib</span></td><td>Spark's built-in boosted trees</td></tr>
+        <tr><td><b>XGBoost</b> <span class="tag">xgboost.spark</span></td><td>modern histogram boosting trained inside Spark; loss chosen among squared, Poisson, Tweedie, absolute</td></tr>
+      </table></div>
+      <p class="muted" style="font-size:.85rem">Train Jan–Aug 2024 · tune Sep–Oct · test Nov–Dec (includes Thanksgiving, Christmas, New Year's Eve).</p></div>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Results</span><h2>Holidays expose the baselines</h2>
+    <p class="lede" id="res-lede">Pick a moment from the test period. The dark line is what happened; the blue line is the forecast made one hour earlier; the band is the 80% prediction interval.</p></div>
+  <div class="panel card">
+    <div class="row between"><div class="seg" id="replay-presets" role="group" aria-label="Moment"></div><button class="btn" id="replay-play" type="button">▶ Replay</button></div>
+    <div class="zone-title" id="replay-title" style="margin-top:6px">–</div>
+    <div class="chart" id="chart-replay"><div class="loading">Loading forecasts…</div></div>
+  </div>
+  <div class="cols" style="margin-top:24px">
+    <div class="panel card"><div class="row between"><span class="eyebrow">Test error, Nov–Dec 2024</span><div class="seg" id="model-svc"></div></div>
+      <div class="chart" id="chart-models"></div>
+      <p class="figcap">Mean absolute error in pickups per zone-hour (lower is better).</p>
+      <div class="cols" style="gap:12px;margin-top:6px" id="model-kpis"></div></div>
+    <div class="panel card"><span class="eyebrow">Where the best model gains most vs. last week</span>
+      <div class="chart" id="chart-seg"></div>
+      <p class="figcap" id="seg-cap">MAE reduction of the best model vs. "same hour last week", by zone volume tier and day type.</p></div>
+  </div>
+  <p class="callout" id="sig-note" style="margin-top:20px"></p>
+</div></section>
+
+<section id="cross"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Cross-platform signal</span><h2>Does Uber help forecast Yellow?</h2>
+    <p class="lede" id="cross-lede">Barely. The three services move together, but mostly because they share the same daily rhythm. Once that rhythm is removed, a zone's own last hour already carries the shocks that hit all platforms at once.</p></div>
+  <div class="cols">
+    <div class="panel card"><span class="eyebrow">Correlation with this hour's pickups</span><div class="chart" id="chart-cross"></div>
+      <p class="figcap">Jan–Aug 2024, zones with ≥ 5 pickups/h. "Deviation" = pickups minus the zone's usual count for that weekday and hour.</p></div>
+    <div class="panel card"><span class="eyebrow">Extra variance explained by the other platform</span><div class="chart" id="chart-cross2"></div>
+      <p class="figcap">Share of the explainable deviation added on top of the target's own lags. The big, low-noise Uber series is the one that helps.</p></div>
+  </div>
+</div></section>
+
+<section id="policy"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Congestion pricing</span><h2>Three services, three reactions</h2>
+    <p class="lede">From 5 January 2025, trips in Manhattan south of 60th Street pay a toll: $0.75 per Yellow Taxi trip, $1.50 per Uber or Lyft trip. We infer the Congestion Relief Zone (CRZ) from the fee column in the 2025 data (<span id="crz-n">38</span> zones) and compare each week with the same week a year earlier.</p></div>
+  <div class="cols">
+    <figure class="panel mapfig"><span class="eyebrow">Inferred Congestion Relief Zone</span><canvas id="crz-map" role="img" aria-label="Map highlighting the 38 congestion relief zone taxi zones in lower Manhattan"></canvas></figure>
+    <div class="panel card"><span class="eyebrow">CRZ pickups vs. the rest of Manhattan (difference-in-differences)</span><div class="chart" id="chart-did"></div>
+      <p class="figcap">Zone-level two-way fixed effects on weekly year-over-year log ratios, 95% CI clustered by zone. Assumes parallel year-over-year trends.</p></div>
+  </div>
+  <div class="panel card" style="margin-top:24px">
+    <div class="row between"><span class="eyebrow">Pickups vs. the same week one year earlier</span><div class="seg" id="yoy-svc"></div></div>
+    <div class="chart" id="chart-yoy"></div>
+  </div>
+  <div class="cols" style="margin-top:24px">
+    <div class="panel card"><span class="eyebrow">Who serves riders inside the CRZ</span><div class="chart" id="chart-share"></div><p class="figcap">Monthly share of CRZ pickups by service.</p></div>
+    <div class="panel card"><div class="row between"><span class="eyebrow">Do forecasts survive the shock?</span><div class="seg" id="robust-svc"></div></div><div class="chart" id="chart-robust"></div><p class="figcap" id="robust-cap">Error (WAPE) of models trained on 2024 only, inside the CRZ. Nov–Dec 2024 = before the toll.</p></div>
+  </div>
+</div></section>
+
+<section id="scale"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Scalability</span><h2>844 million trips in a minute and a half</h2>
+    <p class="lede">Read, clean, aggregate, fill the grid and write Parquet, timed for growing data and growing core counts on one node (3 runs each, median shown).</p></div>
+  <div class="cols">
+    <div class="panel card"><span class="eyebrow">Time vs. data size (16 cores)</span><div class="chart" id="chart-size"></div><p class="figcap" id="size-cap"></p></div>
+    <div class="panel card"><span class="eyebrow">Speed-up vs. cores (12 months)</span><div class="chart" id="chart-cores"></div><p class="figcap" id="cores-cap"></p></div>
+  </div>
+</div></section>
+
+<section id="explore"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Explore</span><h2>Every zone, every hour of the test period</h2>
+    <p class="lede">Tap a zone on the map, move through time, and compare the forecast with what happened. All 263 zones × 3 services × 1,464 hours, running in your browser.</p></div>
+  <div class="panel ex-controls">
+    <div class="row">
+      <div class="seg" id="ex-svc" role="group" aria-label="Service"></div>
+      <label class="ctl" for="ex-layer">Map shows<select id="ex-layer"><option value="y">Actual pickups</option><option value="f">Forecast</option><option value="e">Forecast error</option><option value="e2">Last-week error</option></select></label>
+      <label class="ctl" for="ex-date">Date<input type="date" id="ex-date" min="2024-11-01" max="2024-12-31" value="2024-11-28"></label>
+      <button class="btn" id="ex-play" type="button">▶ Play hours</button>
+    </div>
+    <label class="ctl" for="ex-hour"><span>Hour <b class="num" id="ex-hour-label" style="color:var(--ink)">17:00</b></span><input type="range" id="ex-hour" min="0" max="23" value="17"></label>
+    <div class="row"><span class="muted" style="font-size:.8rem">Jump to</span><span class="row" id="ex-presets"></span></div>
+  </div>
+  <div class="ex-grid">
+    <div class="panel ex-map"><canvas id="ex-map" role="img" aria-label="Interactive taxi zone map"></canvas>
+      <div class="row between" style="margin-top:6px"><span class="muted" style="font-size:.8rem" id="ex-maphint">Tap a zone</span><div class="legend"><span id="ex-leg0">0</span><span class="ramp" id="ex-ramp"></span><span id="ex-leg1">max</span></div></div>
+    </div>
+    <div class="ex-side">
+      <div class="panel ex-chart">
+        <div class="eyebrow" id="ex-boro">Manhattan</div><div class="zone-title" id="ex-zone">Midtown Center</div>
+        <div class="row" style="margin-top:8px">
+          <label class="chk"><input type="checkbox" id="ex-s-f" checked><span class="dot" style="background:var(--c-uber)"></span>Forecast</label>
+          <label class="chk"><input type="checkbox" id="ex-s-b" checked><span class="dot" style="background:var(--band)"></span>80% interval</label>
+          <label class="chk"><input type="checkbox" id="ex-s-w" checked><span class="dot" style="background:var(--c-crz)"></span>Same hour last week</label>
+          <label class="chk"><input type="checkbox" id="ex-s-h"><span class="dot" style="background:var(--c-other)"></span>Historical average</label>
+        </div>
+        <div class="chart" id="ex-chart"><div class="loading">Loading forecasts…</div></div>
+      </div>
+      <div class="ex-stats">
+        <div class="panel card"><div class="l">Actual</div><div class="v" id="ex-v-y">–</div></div>
+        <div class="panel card"><div class="l">Forecast</div><div class="v" id="ex-v-f">–</div><div class="l" id="ex-v-i"></div></div>
+        <div class="panel card"><div class="l">Same hour last week</div><div class="v" id="ex-v-w">–</div></div>
+        <div class="panel card"><div class="l">Zone test MAE · model / last week</div><div class="v" id="ex-v-m">–</div></div>
+      </div>
+      <p class="muted" style="font-size:.85rem" id="ex-city"></p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap cols3">
+  <div><div class="eyebrow">Project</div><p>NYC For-Hire Pickup Forecasting with Apache Spark. EECS E6893 Big Data Analytics final project, Fall 2026.</p></div>
+  <div><div class="eyebrow">Data</div><p>NYC TLC Trip Record Data (Yellow Taxi, High-Volume FHV), TLC taxi zones, Open-Meteo historical weather. All figures computed from the public records.</p></div>
+  <div><div class="eyebrow">Stack</div><p>PySpark 3.5 · Spark MLlib · XGBoost (xgboost.spark) · split conformal prediction intervals · D3 for this page.</p></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script id="site-data" type="application/json">__SITE_DATA__</script>
+<script>
+(() => {
+"use strict";
+const D = JSON.parse(document.getElementById("site-data").textContent);
+const SV = ["yellow", "uber", "lyft"], SN = {yellow: "Yellow Taxi", uber: "Uber", lyft: "Lyft"};
+const MN = {b1: "Historical average", b2: "Same hour last week", b3: "Trend-adjusted last week", lr: "Linear regression · MLlib",
+            gbt: "Boosted trees · MLlib", xgb: "XGBoost on Spark", ens: "GBT + LR blend"};
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const svcC = s => css("--c-" + s);
+const ZI = new Map(D.zones.map(z => [z.zone, z]));
+const fmt0 = d3.format(","), fmt1 = d3.format(",.1f");
+const redraw = [];
+const onTheme = () => redraw.forEach(f => f());
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", onTheme);
+new MutationObserver(onTheme).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+
+/* ---------- helpers ---------- */
+function seg(el, items, cur, onPick) {
+  el.innerHTML = "";
+  items.forEach(([k, label, color]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", k === cur);
+    b.innerHTML = (color ? `<span class="dot" style="background:var(${color})"></span>` : "") + label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute("aria-pressed", c === b)); onPick(k); };
+    el.appendChild(b);
+  });
+}
+function onResize(el, fn) {
+  let w = 0, t;
+  new ResizeObserver(e => { const nw = Math.round(e[0].contentRect.width); if (nw && nw !== w) { w = nw; clearTimeout(t); t = setTimeout(fn, 60); } }).observe(el);
+}
+function onceVisible(el, fn) {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, {threshold: .35});
+  io.observe(el);
+}
+const hourDate = (start, i) => new Date(Date.parse(start + "T00:00:00Z") + i * 3600e3);
+const fmtTime = d3.utcFormat("%a %b %-d, %H:00");
+
+/* ---------- zone map (canvas, planar lon/lat scaled by cos(latitude)) ---------- */
+const K = Math.cos(40.73 * Math.PI / 180);
+const planar = {type: "FeatureCollection", features: D.geo.features.map(f => {
+  const tr = c => typeof c[0] === "number" ? [c[0] * K, c[1]] : c.map(tr);
+  return {type: "Feature", id: f.id, geometry: {type: f.geometry.type, coordinates: tr(f.geometry.coordinates)}};
+})};
+class ZoneMap {
+  constructor(canvas, opt = {}) {
+    this.c = canvas; this.ctx = canvas.getContext("2d"); this.opt = opt; this.sel = null; this.hl = null;
+    this.resize(); onResize(canvas, () => { this.resize(); this.render && this.render(); });
+    if (opt.onPick) canvas.addEventListener("click", e => { const id = this.hit(e); if (id) opt.onPick(id); });
+    if (opt.onHover) { canvas.addEventListener("mousemove", e => opt.onHover(this.hit(e), e)); canvas.addEventListener("mouseleave", () => opt.onHover(null)); }
+  }
+  resize() {
+    const r = this.c.getBoundingClientRect(); this.w = r.width; this.h = r.height; this.dpr = window.devicePixelRatio || 1;
+    this.c.width = Math.round(r.width * this.dpr); this.c.height = Math.round(r.height * this.dpr);
+    const proj = d3.geoIdentity().reflectY(true).fitExtent([[4, 4], [r.width - 4, r.height - 4]], planar);
+    const path = d3.geoPath(proj);
+    this.paths = planar.features.map(f => ({id: f.id, p: new Path2D(path(f))}));
+  }
+  hit(e) {
+    const r = this.c.getBoundingClientRect(), x = (e.clientX - r.left) * this.dpr, y = (e.clientY - r.top) * this.dpr;
+    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    for (let i = this.paths.length - 1; i >= 0; i--) if (this.ctx.isPointInPath(this.paths[i].p, x, y)) return this.paths[i].id;
+    return null;
+  }
+  draw(fill, outline) {
+    const ctx = this.ctx; ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.clearRect(0, 0, this.w, this.h);
+    const line = css("--map-line"); ctx.lineWidth = .5; ctx.lineJoin = "round";
+    for (const {id, p} of this.paths) { ctx.fillStyle = fill(id); ctx.fill(p); ctx.strokeStyle = line; ctx.stroke(p); }
+    if (outline) for (const {id, p} of this.paths) { const o = outline(id); if (o) { ctx.strokeStyle = o.color; ctx.lineWidth = o.width; ctx.stroke(p); } }
+  }
+}
+const ramp = (hi) => d3.interpolateLab(css("--map-0"), hi);
+const rampCSS = (el, hi) => { const f = ramp(hi); el.style.background = `linear-gradient(90deg, ${d3.range(0, 1.01, .25).map(f).join(",")})`; };
+
+/* ---------- hero: 24-hour time-lapse ---------- */
+(function hero() {
+  let svc = "uber", day = "weekday", t = 8, playing = !REDUCE, last = null;
+  const map = new ZoneMap(document.getElementById("hero-map"));
+  const clock = document.getElementById("hero-clock"), btn = document.getElementById("hero-play");
+  const max = {}; for (const s of SV) for (const d of ["weekday", "weekend"]) max[s + d] = d3.quantile(D.hero[s][d].filter(v => v > 0).sort(d3.ascending), .985) || 1;
+  function render() {
+    const P = D.hero[svc][day], h0 = Math.floor(t) % 24, h1 = (h0 + 1) % 24, f = t - Math.floor(t);
+    const sc = d3.scaleSqrt().domain([0, max[svc + day]]).clamp(true), col = ramp(svcC(svc));
+    map.draw(id => { const i = (id - 1) * 24; return col(sc(P[i + h0] * (1 - f) + P[i + h1] * f)); });
+    clock.textContent = String(h0).padStart(2, "0") + ":00";
+  }
+  map.render = render;
+  function loop(ts) { if (playing) { if (last != null) t = (t + (ts - last) / 900) % 24; last = ts; render(); requestAnimationFrame(loop); } }
+  seg(document.getElementById("hero-svc"), SV.map(s => [s, SN[s], "--c-" + s]), svc, s => { svc = s; rampCSS(document.getElementById("hero-ramp"), svcC(s)); render(); });
+  seg(document.getElementById("hero-day"), [["weekday", "Weekday"], ["weekend", "Weekend"]], day, d => { day = d; document.getElementById("hero-day-label").textContent = `Average ${d}, Jan–Aug 2024`; render(); });
+  document.getElementById("hero-day-label").textContent = "Average weekday, Jan–Aug 2024";
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? "❚❚ Pause" : "▶ Play"; btn.setAttribute("aria-label", playing ? "Pause animation" : "Play animation"); last = null; if (playing) requestAnimationFrame(loop); };
+  if (!playing) btn.textContent = "▶ Play";
+  rampCSS(document.getElementById("hero-ramp"), svcC(svc)); render(); if (playing) requestAnimationFrame(loop);
+  redraw.push(() => { rampCSS(document.getElementById("hero-ramp"), svcC(svc)); render(); });
+})();
+
+/* ---------- headline numbers ---------- */
+const M = D.meta, best = D.explorer.best;
+const OV = D.overall || [];
+const ovr = (s, m) => OV.find(r => r.service === s && r.model === m);
+(function headline() {
+  document.getElementById("st-trips").textContent = Math.round(M.trips / 1e6) + "M";
+  const g = SV.map(s => ovr(s, best[s])).filter(Boolean).map(r => r["MAE_vs_b2_%"]);
+  if (g.length) document.getElementById("st-gain").textContent = Math.round(d3.min(g)) + "–" + Math.round(d3.max(g)) + "%";
+  document.getElementById("raw-gb").textContent = Math.round(M.raw_gb);
+  document.getElementById("clean-pct").textContent = (100 * M.clean / M.trips).toFixed(1) + "%";
+  document.getElementById("p-trips").textContent = Math.round(M.trips / 1e6) + "M";
+  document.getElementById("p-grid").textContent = (M.grid_rows / 1e6).toFixed(1) + "M";
+  document.getElementById("p-feat").textContent = (M.feature_rows / 1e6).toFixed(1) + "M";
+  document.getElementById("crz-n").textContent = M.crz_zones;
+  const cnt = document.getElementById("cnt-trips"); cnt.textContent = fmt0(M.trips);
+  if (!REDUCE) onceVisible(cnt, () => { const t0 = performance.now(); const step = ts => { const k = Math.min(1, (ts - t0) / 1400); cnt.textContent = fmt0(Math.round(M.trips * d3.easeCubicOut(k))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+  const pipe = document.getElementById("pipe");
+  if (!REDUCE) onceVisible(pipe, () => [...pipe.children].forEach((li, i) => { setTimeout(() => li.classList.add("lit"), 250 * i); setTimeout(() => li.classList.remove("lit"), 250 * i + 900); }));
+})();
+
+/* ---------- generic charts ---------- */
+function hbars(el, rows, o = {}) {
+  const draw = () => {
+    const W = el.clientWidth || 300, lw = Math.min(o.labelW || 170, W * .45), bh = o.bh || 22, gap = o.gap || 8, H = rows.length * (bh + gap) + 6;
+    const x = d3.scaleLinear().domain([o.min ?? 0, o.max ?? d3.max(rows, r => r.v) * 1.15]).range([lw, W - 44]);
+    el.innerHTML = "";
+    const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
+    const g = svg.selectAll("g").data(rows).join("g").attr("transform", (d, i) => `translate(0,${i * (bh + gap)})`);
+    g.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", bh / 2 + 4).attr("text-anchor", "end").text(d => d.label);
+    const x0 = x(Math.max(0, o.min ?? 0));
+    const r = g.append("rect").attr("y", 1).attr("height", bh - 2).attr("rx", 3).attr("fill", d => d.color)
+      .attr("x", d => Math.min(x0, x(d.v))).attr("width", d => Math.abs(x(d.v) - x0));
+    if (o.ci) g.filter(d => d.lo != null).append("line").attr("x1", d => x(d.lo)).attr("x2", d => x(d.hi)).attr("y1", bh / 2).attr("y2", bh / 2).attr("stroke", css("--ink")).attr("stroke-width", 1.5);
+    g.append("text").attr("class", "val").attr("y", bh / 2 + 4).attr("x", d => d.v >= 0
+        ? Math.max(x(d.v), x0, o.ci && d.hi != null ? x(d.hi) : -Infinity) + 6
+        : Math.min(x(d.v), x0, o.ci && d.lo != null ? x(d.lo) : Infinity) - 6)
+      .attr("text-anchor", d => d.v >= 0 ? "start" : "end").text(d => (o.fmt || fmt1)(d.v));
+    if (o.min != null && o.min < 0) svg.append("line").attr("x1", x0).attr("x2", x0).attr("y1", 0).attr("y2", H).attr("stroke", css("--ink-3"));
+    return r;
+  };
+  let bars = draw(); onResize(el, () => { bars = draw(); }); redraw.push(() => { bars = draw(); });
+  if (!REDUCE && o.animate !== false) onceVisible(el, () => { bars.each(function () { const w = this.getAttribute("width"); d3.select(this).attr("width", 0).transition().duration(900).ease(d3.easeCubicOut).attr("width", w); }); });
+}
+
+function lines(el, o) {
+  // o: {x: [Date], series: [{name,color,values,width,dash}], band:{lo,hi}, marker: Date, height, yfmt, xfmt, animate, ymin}
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true;
+  const draw = () => {
+    const W = el.clientWidth || 320, H = o.height || 300, m = {l: 44, r: 12, t: 10, b: 28};
+    el.innerHTML = ""; el.appendChild(tip);
+    const vals = o.series.flatMap(s => s.values).concat(o.band ? o.band.hi : []).filter(v => v != null && isFinite(v));
+    const x = d3.scaleUtc().domain(d3.extent(o.x)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([o.ymin ?? Math.min(0, d3.min(vals)), d3.max(vals) * 1.06 || 1]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).insert("svg", ":first-child").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
+    svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(4)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+    svg.append("g").selectAll("text").data(y.ticks(4)).join("text").attr("x", m.l - 6).attr("y", d => y(d) + 4).attr("text-anchor", "end").text(o.yfmt || d3.format("~s"));
+    const nt = Math.max(2, Math.min(o.xticks || 8, Math.floor(W / 90)));
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(nt).tickFormat(o.xfmt || d3.utcFormat("%b %-d")).tickSizeOuter(0));
+    if (o.zero) svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", css("--ink-3"));
+    if (o.band) svg.append("path").attr("fill", css("--band")).attr("d", d3.area().defined((d, i) => o.band.lo[i] != null).x((d, i) => x(o.x[i])).y0((d, i) => y(o.band.lo[i])).y1((d, i) => y(o.band.hi[i]))(o.x));
+    (o.vlines || []).forEach(v => { svg.append("line").attr("x1", x(v.at)).attr("x2", x(v.at)).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", css("--ink-3")).attr("stroke-dasharray", "3 3");
+      if (v.label) svg.append("text").attr("x", x(v.at) + 5).attr("y", m.t + 10).text(v.label); });
+    const paths = o.series.map(s => svg.append("path").attr("fill", "none").attr("stroke", s.color).attr("stroke-width", s.width || 2).attr("stroke-linejoin", "round")
+      .attr("stroke-dasharray", s.dash || null).attr("d", d3.line().defined(v => v != null).x((v, i) => x(o.x[i])).y(v => y(v))(s.values)));
+    if (o.marker) svg.append("line").attr("x1", x(o.marker)).attr("x2", x(o.marker)).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", css("--accent")).attr("stroke-width", 2);
+    const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", css("--ink-3")).attr("opacity", 0);
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+      .on("pointermove", ev => {
+        const [px] = d3.pointer(ev), i = d3.bisectCenter(o.x.map(Number), +x.invert(px)); if (i < 0 || i >= o.x.length) return;
+        cross.attr("x1", x(o.x[i])).attr("x2", x(o.x[i])).attr("opacity", 1);
+        tip.innerHTML = `<div class="t">${(o.tipfmt || fmtTime)(o.x[i])}</div>` + o.series.concat(o.band ? [{name: "80% interval", color: css("--band"), txt: o.band.lo[i] != null ? `${fmt1(o.band.lo[i])}–${fmt1(o.band.hi[i])}` : "–"}] : [])
+          .map(s => `<div class="r"><span><span class="dot" style="background:${s.color}"></span>${s.name}</span><b class="num">${s.txt ?? (s.values[i] == null ? "–" : (o.tipval || fmt1)(s.values[i]))}</b></div>`).join("");
+        tip.hidden = false; const tx = x(o.x[i]); tip.style.left = (tx > W / 2 ? tx - tip.offsetWidth - 12 : tx + 12) + "px"; tip.style.top = (m.t + 4) + "px";
+      })
+      .on("pointerleave", () => { tip.hidden = true; cross.attr("opacity", 0); });
+    return paths;
+  };
+  let paths = draw(); onResize(el, () => { paths = draw(); }); redraw.push(() => { paths = draw(); });
+  const animate = (dur = 2400) => paths.forEach((p, k) => { const n = p.node(), L = n.getTotalLength(); if (!L) return; p.attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L).transition().duration(dur).ease(d3.easeLinear).attr("stroke-dashoffset", 0).on("end", () => p.attr("stroke-dasharray", o.series[k].dash || null)); });
+  return {animate};
+}
+
+/* ---------- data section charts ---------- */
+(function dataCharts() {
+  const el = document.getElementById("chart-years"), rows = D.by_service_year;
+  const draw = () => {
+    const W = el.clientWidth || 300, H = 210, m = {l: 36, r: 8, t: 8, b: 26};
+    el.innerHTML = "";
+    const x0 = d3.scaleBand().domain(rows.map(r => r.year)).range([m.l, W - m.r]).padding(.25);
+    const x1 = d3.scaleBand().domain(SV).range([0, x0.bandwidth()]).padding(.12);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, r => d3.max(SV, s => r[s])) / 1e6 * 1.1]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
+    svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(4)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+    svg.append("g").selectAll("text").data(y.ticks(4)).join("text").attr("x", m.l - 6).attr("y", d => y(d) + 4).attr("text-anchor", "end").text(d => d + "M");
+    const g = svg.selectAll(".yr").data(rows).join("g").attr("transform", r => `translate(${x0(r.year)},0)`);
+    g.selectAll("rect").data(r => SV.map(s => ({s, v: r[s] / 1e6}))).join("rect").attr("x", d => x1(d.s)).attr("width", x1.bandwidth()).attr("rx", 3)
+      .attr("y", d => y(d.v)).attr("height", d => y(0) - y(d.v)).attr("fill", d => svcC(d.s));
+    g.selectAll(".v").data(r => SV.map(s => ({s, v: r[s] / 1e6}))).join("text").attr("class", "val").attr("text-anchor", "middle").attr("x", d => x1(d.s) + x1.bandwidth() / 2).attr("y", d => y(d.v) - 4).style("font-size", "10px").text(d => Math.round(d.v));
+    svg.append("g").selectAll("text").data(rows).join("text").attr("class", "lab").attr("x", r => x0(r.year) + x0.bandwidth() / 2).attr("y", H - 6).attr("text-anchor", "middle").text(r => r.year);
+    const lg = svg.append("g").attr("transform", `translate(${m.l + 4},${m.t + 4})`);
+    SV.forEach((s, i) => { const gg = lg.append("g").attr("transform", `translate(${i * 92},0)`); gg.append("circle").attr("r", 4.5).attr("cx", 4).attr("cy", 0).attr("fill", svcC(s)); gg.append("text").attr("x", 13).attr("y", 4).text(SN[s]); });
+  };
+  draw(); onResize(el, draw); redraw.push(draw);
+  const names = {unknown_zone: "Unknown zone (264/265)", negative_amount: "Negative fare (voids)", duration_over_6h: "Trip longer than 6 h",
+                 nonpositive_duration: "Drop-off before pick-up", pickup_outside_month: "Timestamp outside its month", negative_distance: "Negative distance", other_hvfhs: "Other HVFHS licence"};
+  hbars(document.getElementById("chart-clean"), Object.entries(D.cleaning).slice(0, 6).map(([k, v]) => ({label: names[k] || k, v: v / 1e6, color: css("--ink-3")})),
+        {fmt: v => v >= 1 ? fmt1(v) + "M" : fmt0(Math.round(v * 1e6)), labelW: 190, bh: 16, gap: 6});
+})();
+
+/* ---------- explorer data (gzip + base64 uint16) ---------- */
+const E = D.explorer, HA = E.hours_actual, HP = E.hours_pred, OFF = HA - HP;
+const ARR = {};
+async function decode() {
+  const bin = Uint8Array.from(atob(E.blob), c => c.charCodeAt(0));
+  let buf;
+  if ("DecompressionStream" in window) buf = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  else throw new Error("This browser cannot decompress the data (needs DecompressionStream).");
+  const u = new Uint16Array(buf); let off = 0;
+  for (const l of E.layout) { (ARR[l.service] ||= {})[l.name] = u.subarray(off, off + l.len); off += l.len; }
+}
+const IQ = D.intervals_q || {};
+const act = (s, z, ia) => ARR[s].actual[(z - 1) * HA + ia];
+const fc = (s, z, ip) => ARR[s].model[(z - 1) * HP + ip] / 10;
+const lastWeek = (s, z, ip) => act(s, z, ip + OFF - 168);
+const hist = (s, z, ip) => { const d = hourDate(E.pred_start, ip); return ARR[s].b1[(z - 1) * 168 + ((d.getUTCDay() + 6) % 7) * 24 + d.getUTCHours()] / 10; };
+function interval(s, z, f, lvl = "0.8") {
+  const q = IQ[s] && IQ[s].q[lvl]; if (!q) return [null, null];
+  const tier = IQ[s].zone_tier[String(z)] || "inactive (<0.5/h)"; const qq = q[tier] ?? d3.max(Object.values(q));
+  const w = qq * Math.sqrt(Math.max(f, 0) + 1); return [Math.max(0, f - w), f + w];
+}
+const pidx = (dateStr, h) => Math.round((Date.parse(dateStr + "T00:00:00Z") - Date.parse(E.pred_start + "T00:00:00Z")) / 3600e3) + h;
+
+/* ---------- results: replay ---------- */
+const PRESETS = [
+  {label: "Thanksgiving · Midtown", z: 161, s: "yellow", day: "2024-11-28", h: 17, from: "2024-11-25", to: "2024-12-02"},
+  {label: "Travel Sunday · JFK", z: 132, s: "uber", day: "2024-12-01", h: 18, from: "2024-11-27", to: "2024-12-04"},
+  {label: "New Year's Eve · Times Sq", z: 230, s: "lyft", day: "2024-12-31", h: 22, from: "2024-12-25", to: "2025-01-01"},
+  {label: "Saturday night · Williamsburg", z: 255, s: "uber", day: "2024-12-07", h: 23, from: "2024-12-04", to: "2024-12-11"},
+];
+function replay(p) {
+  const i0 = pidx(p.from, 0), i1 = Math.min(HP, pidx(p.to, 0)), idx = d3.range(i0, i1);
+  const x = idx.map(i => hourDate(E.pred_start, i));
+  const f = idx.map(i => fc(p.s, p.z, i)), iv = f.map((v, k) => interval(p.s, p.z, v));
+  document.getElementById("replay-title").textContent = `${ZI.get(p.z).zone_name} · ${SN[p.s]}`;
+  const ch = lines(document.getElementById("chart-replay"), {x, height: 320, series: [
+      {name: "Actual", color: css("--c-actual"), values: idx.map(i => act(p.s, p.z, i + OFF)), width: 2.5},
+      {name: MN[best[p.s]], color: css("--c-uber"), values: f, width: 2},
+      {name: "Same hour last week", color: css("--c-crz"), values: idx.map(i => lastWeek(p.s, p.z, i)), width: 1.5, dash: "4 3"}],
+    band: {lo: iv.map(v => v[0]), hi: iv.map(v => v[1])}, vlines: [{at: hourDate(E.pred_start, pidx(p.day, 0)), label: d3.utcFormat("%b %-d")(hourDate(E.pred_start, pidx(p.day, 0)))}],
+    xfmt: d3.utcFormat("%a %-d")});
+  return ch;
+}
+
+/* ---------- results: model bars, segments, significance ---------- */
+(function resultsStatic() {
+  let svc = "yellow";
+  const draw = () => {
+    const rows = ["b1", "b2", "b3", "lr", "gbt", "xgb"].map(m => ovr(svc, m)).filter(Boolean).sort((a, b) => b.MAE - a.MAE)
+      .map(r => ({label: MN[r.model], v: r.MAE, color: r.model === best[svc] ? svcC(svc) : (["b1", "b2", "b3"].includes(r.model) ? css("--ink-3") : css("--c-violet"))}));
+    hbars(document.getElementById("chart-models"), rows, {fmt: v => v.toFixed(2), labelW: 200});
+  };
+  const kpis = () => {
+    const b = ovr(svc, best[svc]), g = ovr(svc, "gbt"); if (!b) return;
+    const k = (v, l) => `<div><div class="kpi" style="font-size:2rem">${v}</div><div class="muted" style="font-size:.8rem">${l}</div></div>`;
+    document.getElementById("model-kpis").innerHTML = k(`−${b["MAE_vs_b2_%"].toFixed(0)}%`, `${MN[best[svc]]} vs. same hour last week`)
+      + k(`${(100 * b.WAPE).toFixed(0)}%`, `of all ${SN[svc]} pickups is the total absolute error (WAPE)`)
+      + (g ? k(`−${(100 * (g.MAE - b.MAE) / g.MAE).toFixed(1)}%`, "vs. Spark MLlib boosted trees") : "")
+      + k(fmt1(b.mean_y), "mean pickups per zone-hour in the test period");
+  };
+  seg(document.getElementById("model-svc"), SV.map(s => [s, SN[s], "--c-" + s]), svc, s => { svc = s; draw(); kpis(); });
+  draw(); kpis();
+  const S = D.rq1_segments || [];
+  const segRows = [];
+  for (const s of SV) for (const [dim, segs] of [["tier", ["high volume", "medium volume", "low volume"]], ["holiday", ["holiday/special", "regular day"]]])
+    for (const sg of segs) { const r = S.find(r => r.service === s && r.dimension === dim && r.segment === sg && r.model === best[s]); if (r) segRows.push({s, sg, v: r["MAE_vs_b2_%"]}); }
+  const order = ["high volume", "medium volume", "low volume", "holiday/special", "regular day"];
+  hbars(document.getElementById("chart-seg"), order.flatMap(sg => SV.map(s => segRows.find(r => r.s === s && r.sg === sg)).filter(Boolean).map(r => ({label: `${r.sg} · ${SN[r.s]}`, v: r.v, color: svcC(r.s)}))),
+        {fmt: v => v.toFixed(0) + "%", labelW: 200, bh: 15, gap: 5});
+  const B = D.rq1_bootstrap || [];
+  const parts = SV.map(s => { const r = B.find(r => r.service === s && r.model === best[s] && r.reference === "b2"); return r ? `${SN[s]} ${r["MAE_diff_%"].toFixed(1)}% [${r["ci_low_%"].toFixed(1)}, ${r["ci_high_%"].toFixed(1)}]` : null; }).filter(Boolean);
+  const vsg = SV.map(s => { const r = B.find(r => r.service === s && r.model === "xgb" && r.reference === "gbt"); return r ? `${SN[s]} ${r["MAE_diff_%"].toFixed(1)}%` : null; }).filter(Boolean);
+  document.getElementById("sig-note").innerHTML = (parts.length ? `<b>All gains are significant.</b> Change in test MAE vs. "same hour last week" with 95% confidence intervals from resampling whole test days: ${parts.join(" · ")}.` : "")
+    + (vsg.length ? ` XGBoost vs. Spark's built-in boosted trees: ${vsg.join(" · ")}.` : "");
+})();
+
+/* ---------- cross-platform ---------- */
+(function cross() {
+  const C = D.cross_signal || []; if (!C.length) return;
+  const pairs = C.map(r => ({...r, pair: `${SN[r.target]} ← ${SN[r.other]}`}));
+  const rows = pairs.flatMap(r => [
+    {label: `${r.pair} · own last hour`, v: r.dev_corr_own_lag1, color: svcC(r.target)},
+    {label: `${r.pair} · other's last hour`, v: r.dev_corr_other_lag1, color: css("--ink-3")}]);
+  hbars(document.getElementById("chart-cross"), rows, {fmt: v => v.toFixed(2), labelW: 230, bh: 13, gap: 4, max: 1});
+  hbars(document.getElementById("chart-cross2"), pairs.sort((a, b) => b["share_of_explainable_added_%"] - a["share_of_explainable_added_%"])
+    .map(r => ({label: r.pair, v: r["share_of_explainable_added_%"], color: svcC(r.other)})), {fmt: v => v.toFixed(1) + "%", labelW: 170});
+  const A = D.rq1_ablation || [];
+  const ab = SV.map(s => { const r = A.find(r => r.service === s && r.model === "gbt_nocross"); return r ? `${SN[s]} ${r["MAE_change_vs_full_%"] >= 0 ? "+" : ""}${r["MAE_change_vs_full_%"].toFixed(1)}%` : null; }).filter(Boolean);
+  if (ab.length) document.getElementById("cross-lede").innerHTML += ` Removing the other platforms' features from the boosted-tree model changes test error by only ${ab.join(", ")}.`;
+})();
+
+/* ---------- congestion pricing ---------- */
+(function policy() {
+  const crz = new Set(D.zones.filter(z => z.area === "CRZ").map(z => z.zone));
+  const cmap = new ZoneMap(document.getElementById("crz-map"));
+  cmap.render = () => cmap.draw(id => crz.has(id) ? css("--c-crz") : (ZI.get(id).borough === "Manhattan" ? css("--surface-2") : css("--map-0")));
+  cmap.render(); redraw.push(cmap.render);
+  const did = (D.policy_did || []).filter(r => r.control === "Manhattan (non-CRZ)");
+  hbars(document.getElementById("chart-did"), SV.map(s => did.find(r => r.service === s)).filter(Boolean).map(r => ({label: SN[r.service], v: r.effect_pct, lo: r.ci_low_pct, hi: r.ci_high_pct, color: svcC(r.service)})),
+        {fmt: v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", min: -25, max: 15, ci: true, labelW: 110, bh: 28, gap: 14});
+  let svc = "yellow";
+  const yoy = () => {
+    const W = D.policy_weekly[svc]; const areas = ["CRZ", "Manhattan (non-CRZ)", "All NYC"];
+    const weeks = W["CRZ"].week; const x = weeks.map(w => new Date(w + "T00:00:00Z"));
+    const ser = areas.filter(a => W[a]).map(a => ({name: a, color: a === "CRZ" ? css("--c-crz") : a === "All NYC" ? css("--ink-3") : css("--c-uber"), values: W[a].yoy, width: a === "CRZ" ? 2.5 : 1.8}));
+    const ch = lines(document.getElementById("chart-yoy"), {x, series: ser, height: 300, zero: true, yfmt: v => (v > 0 ? "+" : "") + v + "%", tipval: v => (v > 0 ? "+" : "") + v.toFixed(1) + "%",
+      vlines: [{at: new Date("2025-01-05T00:00:00Z"), label: "toll starts"}], xfmt: d3.utcFormat("%b %Y"), tipfmt: d3.utcFormat("week of %b %-d, %Y")});
+    return ch;
+  };
+  let ych = yoy();
+  seg(document.getElementById("yoy-svc"), SV.map(s => [s, SN[s], "--c-" + s]), svc, s => { svc = s; ych = yoy(); if (!REDUCE) ych.animate(1600); });
+  if (!REDUCE) onceVisible(document.getElementById("chart-yoy"), () => ych.animate(1800));
+  const SH = D.policy_share && D.policy_share["CRZ"];
+  if (SH) { const mo = SH.uber.month; lines(document.getElementById("chart-share"), {x: mo.map(m => new Date(m + "-01T00:00:00Z")), height: 240, yfmt: v => v + "%", tipval: v => v.toFixed(1) + "%",
+    series: SV.map(s => ({name: SN[s], color: svcC(s), values: SH[s].share})), vlines: [{at: new Date("2025-01-01T00:00:00Z")}], xfmt: d3.utcFormat("%b %y"), tipfmt: d3.utcFormat("%B %Y")}); }
+  const R = (D.rq2 || []).filter(r => r.area === "CRZ");
+  if (R.length) {
+    let s2 = "yellow"; const el = document.getElementById("chart-robust");
+    const months = [...new Set(R.map(r => r.month))].sort();
+    const drawR = () => {
+      const mods = [["b1_frozen", "Historical average (2024)", "--c-crz"], ["b2", "Same hour last week", "--ink-3"],
+                    [best[s2] + "_frozen", MN[best[s2]] + ", trained on 2024", "--c-uber"], ["gbt_retrain", "MLlib trees, retrained monthly", "--c-other"]];
+      lines(el, {x: months.map(m => new Date(m + "-01T00:00:00Z")), height: 240, ymin: 0, yfmt: d3.format(".0%"), tipval: d3.format(".1%"),
+        series: mods.map(([k, n, c]) => ({name: n, color: css(c), values: months.map(m => { const r = R.find(r => r.service === s2 && r.month === m && r.model === k); return r ? r.WAPE : null; })})),
+        vlines: [{at: new Date("2025-01-01T00:00:00Z"), label: "toll"}], xfmt: d3.utcFormat("%b %y"), tipfmt: d3.utcFormat("%B %Y")});
+      const iv = (D.intervals || []).filter(r => r.service === s2 && r.dimension === "all" && r.level === 0.8);
+      const t = iv.find(r => r.eval === "test"), y = iv.find(r => r.eval === "2025");
+      document.getElementById("robust-cap").textContent = `Error (WAPE) inside the CRZ for ${SN[s2]}. Nov–Dec 2024 = before the toll. Lag-based models adapt within hours; fixed 2024 averages do not.`
+        + (t && y ? ` The 80% interval covered ${(100 * t.coverage).toFixed(0)}% of test hours but ${(100 * y.coverage).toFixed(0)}% in 2025, so intervals need recalibration after a shift even when point forecasts hold.` : "");
+    };
+    seg(document.getElementById("robust-svc"), SV.map(s => [s, SN[s], "--c-" + s]), s2, s => { s2 = s; drawR(); });
+    drawR();
+  }
+})();
+
+/* ---------- scalability ---------- */
+(function scale() {
+  const S = D.scalability || []; if (!S.length) return;
+  const sz = S.filter(r => r.sweep === "size").sort((a, b) => a.months - b.months);
+  const el = document.getElementById("chart-size");
+  const drawSize = () => {
+    const W = el.clientWidth || 300, H = 240, m = {l: 44, r: 16, t: 12, b: 34};
+    el.innerHTML = "";
+    const x = d3.scaleLinear().domain([0, d3.max(sz, r => r.trips) / 1e6 * 1.05]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(sz, r => r.max) * 1.1]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
+    svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(4)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+    svg.append("g").selectAll("text").data(y.ticks(4)).join("text").attr("x", m.l - 6).attr("y", d => y(d) + 4).attr("text-anchor", "end").text(d => d + "s");
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(5, W / 80)).tickFormat(d => d + "M").tickSizeOuter(0));
+    svg.append("text").attr("x", W - m.r).attr("y", H - 2).attr("text-anchor", "end").text("input trips");
+    svg.append("path").attr("fill", "none").attr("stroke", css("--c-uber")).attr("stroke-width", 2).attr("d", d3.line().x(r => x(r.trips / 1e6)).y(r => y(r.median))(sz));
+    const g = svg.selectAll(".p").data(sz).join("g");
+    g.append("line").attr("x1", r => x(r.trips / 1e6)).attr("x2", r => x(r.trips / 1e6)).attr("y1", r => y(r.min)).attr("y2", r => y(r.max)).attr("stroke", css("--c-uber")).attr("opacity", .5);
+    g.append("circle").attr("cx", r => x(r.trips / 1e6)).attr("cy", r => y(r.median)).attr("r", 5).attr("fill", css("--c-uber")).attr("stroke", css("--surface")).attr("stroke-width", 2);
+    g.append("text").attr("class", "val").attr("x", r => x(r.trips / 1e6)).attr("y", r => y(r.median) - 10).attr("text-anchor", "middle").style("font-size", "11px").text(r => r.months + " mo");
+  };
+  drawSize(); onResize(el, drawSize); redraw.push(drawSize);
+  const a = sz[0], b = sz[sz.length - 1];
+  document.getElementById("size-cap").textContent = `${b.months / a.months}× more data (${fmt0(Math.round(b.trips / 1e6))}M vs ${fmt0(Math.round(a.trips / 1e6))}M trips) takes ${(b.median / a.median).toFixed(1)}× the time: ${b.median.toFixed(0)} s vs ${a.median.toFixed(0)} s. Fixed start-up and grid-writing costs dominate small inputs. Bars show min–max of 3 runs.`;
+  const co = S.filter(r => r.sweep === "cores").sort((a, b) => a.cores - b.cores);
+  const el2 = document.getElementById("chart-cores");
+  const drawCores = () => {
+    const W = el2.clientWidth || 300, H = 240, m = {l: 40, r: 16, t: 12, b: 34};
+    el2.innerHTML = "";
+    const base = co[0];
+    const x = d3.scaleLog().base(2).domain([co[0].cores, co[co.length - 1].cores]).range([m.l, W - m.r]);
+    const ymax = Math.max(co[co.length - 1].cores / base.cores, 1) ;
+    const y = d3.scaleLinear().domain([0, Math.min(ymax, 8.5)]).range([H - m.b, m.t]);
+    const svg = d3.select(el2).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
+    svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(4)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+    svg.append("g").selectAll("text").data(y.ticks(4)).join("text").attr("x", m.l - 6).attr("y", d => y(d) + 4).attr("text-anchor", "end").text(d => d + "×");
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(co.map(r => r.cores)).tickFormat(d => d).tickSizeOuter(0));
+    svg.append("text").attr("x", W - m.r).attr("y", H - 2).attr("text-anchor", "end").text("cores");
+    const ideal = co.map(r => ({c: r.cores, v: Math.min(r.cores / base.cores, 8.5)}));
+    svg.append("path").attr("fill", "none").attr("stroke", css("--ink-3")).attr("stroke-dasharray", "4 4").attr("stroke-width", 1.5).attr("d", d3.line().x(d => x(d.c)).y(d => y(d.v))(ideal));
+    svg.append("text").attr("x", x(ideal[ideal.length - 2].c)).attr("y", y(ideal[ideal.length - 2].v) - 8).attr("text-anchor", "end").text("ideal");
+    svg.append("path").attr("fill", "none").attr("stroke", css("--c-uber")).attr("stroke-width", 2).attr("d", d3.line().x(r => x(r.cores)).y(r => y(base.median / r.median))(co));
+    const g = svg.selectAll(".p").data(co).join("g");
+    g.append("circle").attr("cx", r => x(r.cores)).attr("cy", r => y(base.median / r.median)).attr("r", 5).attr("fill", css("--c-uber")).attr("stroke", css("--surface")).attr("stroke-width", 2);
+    g.append("text").attr("class", "val").attr("x", r => x(r.cores)).attr("y", r => y(base.median / r.median) + 18).attr("text-anchor", "middle").style("font-size", "11px").text(r => (base.median / r.median).toFixed(1) + "×");
+  };
+  drawCores(); onResize(el2, drawCores); redraw.push(drawCores);
+  const bestc = co.reduce((a, b) => b.median < a.median ? b : a);
+  document.getElementById("cores-cap").textContent = `From ${co[0].cores} to ${bestc.cores} cores the job gets ${(co[0].median / bestc.median).toFixed(1)}× faster (${co[0].median.toFixed(0)} s → ${bestc.median.toFixed(0)} s). Beyond that, reading Parquet from the shared Lustre file system and the shuffle become the bottleneck.`;
+})();
+
+/* ---------- explorer ---------- */
+function explorer() {
+  const st = {s: "yellow", z: 161, day: "2024-11-28", h: 17, layer: "y", playing: false};
+  const elC = document.getElementById("ex-chart"), hourIn = document.getElementById("ex-hour"), dateIn = document.getElementById("ex-date");
+  const tipM = document.createElement("div"); tipM.className = "tip"; tipM.hidden = true; document.querySelector(".ex-map").appendChild(tipM);
+  const ip = () => pidx(st.day, st.h);
+  const val = (z, i) => { const y = act(st.s, z, i + OFF), f = fc(st.s, z, i);
+    return st.layer === "y" ? y : st.layer === "f" ? f : st.layer === "e" ? Math.abs(f - y) : Math.abs(lastWeek(st.s, z, i) - y); };
+  const map = new ZoneMap(document.getElementById("ex-map"), {
+    onPick: z => { st.z = z; updateZone(); renderMap(); },
+    onHover: (z, e) => { if (!z) { tipM.hidden = true; return; } const i = ip(), info = ZI.get(z), r = document.querySelector(".ex-map").getBoundingClientRect();
+      tipM.innerHTML = `<div class="t">${info.borough}</div><b>${info.zone_name}</b><div class="r"><span>Actual</span><b class="num">${fmt0(act(st.s, z, i + OFF))}</b></div><div class="r"><span>Forecast</span><b class="num">${fmt1(fc(st.s, z, i))}</b></div>`;
+      tipM.hidden = false; tipM.style.left = Math.min(e.clientX - r.left + 14, r.width - 170) + "px"; tipM.style.top = (e.clientY - r.top + 14) + "px"; }});
+  let vmax = 1;
+  function renderMap() {
+    const i = ip(); const vals = new Map(); for (let z = 1; z <= 263; z++) vals.set(z, val(z, i));
+    const all = [...vals.values()].filter(v => v > 0).sort(d3.ascending);
+    vmax = Math.max(1, d3.quantile(all, .98) || 1);
+    const hi = st.layer.startsWith("e") ? css("--c-crz") : svcC(st.s), col = ramp(hi), sc = d3.scaleSqrt().domain([0, vmax]).clamp(true);
+    map.draw(z => col(sc(vals.get(z))), z => z === st.z ? {color: css("--ink"), width: 2.5} : null);
+    rampCSS(document.getElementById("ex-ramp"), hi); document.getElementById("ex-leg1").textContent = fmt0(Math.round(vmax)) + "+";
+    let ty = 0, tf = 0; for (let z = 1; z <= 263; z++) { ty += act(st.s, z, i + OFF); tf += fc(st.s, z, i); }
+    document.getElementById("ex-city").textContent = `${fmtTime(hourDate(E.pred_start, i))} · city-wide ${SN[st.s]} pickups: ${fmt0(ty)} actual, ${fmt0(Math.round(tf))} forecast (sum over zones).`;
+  }
+  map.render = renderMap;
+  function updateZone() {
+    const z = st.z, info = ZI.get(z), i = ip();
+    document.getElementById("ex-zone").textContent = info.zone_name; document.getElementById("ex-boro").textContent = `${info.borough} · ${info.area}`;
+    const i0 = Math.max(0, i - 72), i1 = Math.min(HP, i + 73), idx = d3.range(i0, i1);
+    const show = k => document.getElementById(k).checked;
+    const f = idx.map(j => fc(st.s, z, j)), iv = f.map(v => interval(st.s, z, v));
+    const series = [{name: "Actual", color: css("--c-actual"), values: idx.map(j => act(st.s, z, j + OFF)), width: 2.5}];
+    if (show("ex-s-f")) series.push({name: "Forecast", color: css("--c-uber"), values: f, width: 2});
+    if (show("ex-s-w")) series.push({name: "Last week", color: css("--c-crz"), values: idx.map(j => lastWeek(st.s, z, j)), width: 1.5, dash: "4 3"});
+    if (show("ex-s-h")) series.push({name: "Historical avg", color: css("--c-other"), values: idx.map(j => hist(st.s, z, j)), width: 1.5});
+    lines(elC, {x: idx.map(j => hourDate(E.pred_start, j)), series, height: 280, marker: hourDate(E.pred_start, i), xfmt: d3.utcFormat("%a %-d"),
+      band: show("ex-s-b") ? {lo: iv.map(v => v[0]), hi: iv.map(v => v[1])} : null});
+    const y = act(st.s, z, i + OFF), fv = fc(st.s, z, i), [lo, hi] = interval(st.s, z, fv);
+    document.getElementById("ex-v-y").textContent = fmt0(y);
+    document.getElementById("ex-v-f").textContent = fmt1(fv);
+    document.getElementById("ex-v-i").textContent = lo != null ? `80%: ${fmt1(lo)}–${fmt1(hi)}` : "";
+    document.getElementById("ex-v-w").textContent = fmt0(lastWeek(st.s, z, i));
+    let em = 0, ew = 0; for (let j = 0; j < HP; j++) { const a = act(st.s, z, j + OFF); em += Math.abs(fc(st.s, z, j) - a); ew += Math.abs(lastWeek(st.s, z, j) - a); }
+    document.getElementById("ex-v-m").textContent = `${(em / HP).toFixed(1)} / ${(ew / HP).toFixed(1)}`;
+  }
+  const setTime = () => { document.getElementById("ex-hour-label").textContent = String(st.h).padStart(2, "0") + ":00"; hourIn.value = st.h; dateIn.value = st.day; };
+  const all = () => { setTime(); renderMap(); updateZone(); };
+  seg(document.getElementById("ex-svc"), SV.map(s => [s, SN[s], "--c-" + s]), st.s, s => { st.s = s; all(); });
+  document.getElementById("ex-layer").onchange = e => { st.layer = e.target.value; renderMap(); };
+  hourIn.oninput = e => { st.h = +e.target.value; all(); };
+  dateIn.onchange = e => { if (e.target.value >= "2024-11-01" && e.target.value <= "2024-12-31") { st.day = e.target.value; all(); } };
+  ["ex-s-f", "ex-s-b", "ex-s-w", "ex-s-h"].forEach(k => document.getElementById(k).onchange = updateZone);
+  const pres = document.getElementById("ex-presets");
+  PRESETS.forEach(p => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = p.label;
+    b.onclick = () => { st.s = p.s; st.z = p.z; st.day = p.day; st.h = p.h; seg(document.getElementById("ex-svc"), SV.map(s => [s, SN[s], "--c-" + s]), st.s, s => { st.s = s; all(); }); all(); }; pres.appendChild(b); });
+  const pb = document.getElementById("ex-play"); let timer = null;
+  pb.onclick = () => { if (timer) { clearInterval(timer); timer = null; pb.textContent = "▶ Play hours"; return; }
+    pb.textContent = "❚❚ Pause"; timer = setInterval(() => { st.h++; if (st.h > 23) { st.h = 0; const d = new Date(Date.parse(st.day + "T00:00:00Z") + 864e5); const ds = d.toISOString().slice(0, 10); st.day = ds > "2024-12-31" ? "2024-11-01" : ds; } all(); }, 700); };
+  all(); redraw.push(all);
+}
+
+/* ---------- boot after decoding ---------- */
+decode().then(() => {
+  let ch = replay(PRESETS[0]);
+  const pres = document.getElementById("replay-presets");
+  seg(pres, PRESETS.map((p, i) => [i, p.label]), 0, i => { ch = replay(PRESETS[i]); if (!REDUCE) ch.animate(); });
+  document.getElementById("replay-play").onclick = () => ch.animate();
+  if (!REDUCE) onceVisible(document.getElementById("chart-replay"), () => ch.animate());
+  explorer();
+}).catch(err => {
+  for (const id of ["chart-replay", "ex-chart"]) document.getElementById(id).innerHTML = `<div class="loading">Could not load the forecasts: ${err.message}</div>`;
+});
+
+/* ---------- nav highlight ---------- */
+const links = [...document.querySelectorAll("nav.toc a")];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-45% 0px -50% 0px"});
+document.querySelectorAll("main section").forEach(s => io.observe(s));
+})();
+</script>

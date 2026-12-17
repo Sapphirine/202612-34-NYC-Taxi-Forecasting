@@ -1,0 +1,17 @@
+{
+ "host": "c0713a-s30.ufhpc",
+ "cpu_model": "AMD EPYC 75F3 32-Core Processor",
+ "node_cpus": "64",
+ "node_mem_gb": 503,
+ "slurm_cpus": "64",
+ "slurm_mem_mb": "245760",
+ "spark": "3.5.3",
+ "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+ "python": "3.11.4",
+ "raw_data_gb": 19.72,
+ "mode": "Spark local[N]",
+ "shuffle_partitions": "4 x cores",
+ "driver_memory": "3 GB x cores (min 8)",
+ "storage": "parquet on /blue (Lustre)",
+ "timestamp": "2026-11-24 13:30:57"
+}

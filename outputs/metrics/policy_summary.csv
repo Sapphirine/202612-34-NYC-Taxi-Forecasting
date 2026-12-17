@@ -1,0 +1,37 @@
+service,area,yoy_pct,period,pickups
+lyft,Airports,10.789285580269837,Jan 5 - Jun 30 2025 vs same days 2024,1210507
+lyft,CRZ,7.93837216448896,Jan 5 - Jun 30 2025 vs same days 2024,8359624
+lyft,Manhattan (non-CRZ),8.625989219814944,Jan 5 - Jun 30 2025 vs same days 2024,4306876
+lyft,Outer boroughs,7.664530112648293,Jan 5 - Jun 30 2025 vs same days 2024,18625434
+uber,Airports,-2.126750581629433,Jan 5 - Jun 30 2025 vs same days 2024,3223293
+uber,CRZ,-9.219361598892018,Jan 5 - Jun 30 2025 vs same days 2024,21459971
+uber,Manhattan (non-CRZ),-6.701176031306377,Jan 5 - Jun 30 2025 vs same days 2024,10234672
+uber,Outer boroughs,2.5220968386404197,Jan 5 - Jun 30 2025 vs same days 2024,51087783
+yellow,Airports,0.914507488054439,Jan 5 - Jun 30 2025 vs same days 2024,1491470
+yellow,CRZ,15.27675737179095,Jan 5 - Jun 30 2025 vs same days 2024,13211385
+yellow,Manhattan (non-CRZ),12.518133546480591,Jan 5 - Jun 30 2025 vs same days 2024,6785136
+yellow,Outer boroughs,172.77598402616988,Jan 5 - Jun 30 2025 vs same days 2024,1540977
+lyft,Airports,8.68425289716832,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),2450318
+lyft,CRZ,7.648048394144169,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),16652054
+lyft,Manhattan (non-CRZ),11.306833947180195,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),8644751
+lyft,Outer boroughs,15.521874295460902,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),39244718
+uber,Airports,-3.697803469934946,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),6447095
+uber,CRZ,-7.28939528095146,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),43479628
+uber,Manhattan (non-CRZ),-6.125131108329274,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),20499365
+uber,Outer boroughs,1.9737849030042387,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),103657729
+yellow,Airports,-0.49627886242505914,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),3129398
+yellow,CRZ,13.750037471115206,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),26638027
+yellow,Manhattan (non-CRZ),12.801901235579628,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),13627107
+yellow,Outer boroughs,158.939982370993,Jan 5 - Dec 31 2025 vs 2024 (364-day shift),3343055
+lyft,Airports,-4.689086969815581,"2024 vs 2023 (placebo, 364-day shift)",2247499
+lyft,CRZ,-2.761846239171606,"2024 vs 2023 (placebo, 364-day shift)",15428632
+lyft,Manhattan (non-CRZ),-4.90079834130791,"2024 vs 2023 (placebo, 364-day shift)",7747867
+lyft,Outer boroughs,-11.101371109844283,"2024 vs 2023 (placebo, 364-day shift)",33880048
+uber,Airports,6.175649247108961,"2024 vs 2023 (placebo, 364-day shift)",6678752
+uber,CRZ,-2.1546956103833614,"2024 vs 2023 (placebo, 364-day shift)",46789877
+uber,Manhattan (non-CRZ),3.8467142628145323,"2024 vs 2023 (placebo, 364-day shift)",21780193
+uber,Outer boroughs,12.974822518824713,"2024 vs 2023 (placebo, 364-day shift)",101326567
+yellow,Airports,-1.739886989087891,"2024 vs 2023 (placebo, 364-day shift)",3137412
+yellow,CRZ,7.141244775058775,"2024 vs 2023 (placebo, 364-day shift)",23366538
+yellow,Manhattan (non-CRZ),7.824602958264126,"2024 vs 2023 (placebo, 364-day shift)",12060625
+yellow,Outer boroughs,64.33056866737476,"2024 vs 2023 (placebo, 364-day shift)",1285678

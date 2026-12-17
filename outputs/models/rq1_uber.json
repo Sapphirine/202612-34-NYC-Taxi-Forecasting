@@ -1,0 +1,39 @@
+{
+ "service": "uber",
+ "n_features": 42,
+ "lr": {
+  "regParam": 0.1,
+  "val_mae": 9.488058132884705
+ },
+ "gbt": {
+  "target": "raw",
+  "depth": 6,
+  "trees": 496,
+  "val_mae": 8.90602830179914
+ },
+ "gbt_candidates": [
+  {
+   "target": "raw",
+   "depth": 6,
+   "trees": 496,
+   "val_mae": 8.90602830179914
+  },
+  {
+   "target": "raw",
+   "depth": 8,
+   "trees": 387,
+   "val_mae": 9.018538805315771
+  },
+  {
+   "target": "log1p",
+   "depth": 6,
+   "trees": 498,
+   "val_mae": 8.93932480959735
+  }
+ ],
+ "ensemble": {
+  "w_gbt": 0.7,
+  "val_mae": 8.796720583368803
+ },
+ "minutes": 57.79218717416128
+}

@@ -1,0 +1,39 @@
+{
+ "service": "lyft",
+ "n_features": 42,
+ "lr": {
+  "regParam": 0.1,
+  "val_mae": 4.664194440180884
+ },
+ "gbt": {
+  "target": "log1p",
+  "depth": 6,
+  "trees": 487,
+  "val_mae": 4.370956907649734
+ },
+ "gbt_candidates": [
+  {
+   "target": "raw",
+   "depth": 6,
+   "trees": 499,
+   "val_mae": 4.4681269557157295
+  },
+  {
+   "target": "raw",
+   "depth": 8,
+   "trees": 281,
+   "val_mae": 4.517975851239975
+  },
+  {
+   "target": "log1p",
+   "depth": 6,
+   "trees": 487,
+   "val_mae": 4.370956907649734
+  }
+ ],
+ "ensemble": {
+  "w_gbt": 0.8,
+  "val_mae": 4.351956942919401
+ },
+ "minutes": 56.0319847424825
+}

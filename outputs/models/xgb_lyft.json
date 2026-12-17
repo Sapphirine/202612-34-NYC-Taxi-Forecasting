@@ -1,0 +1,29 @@
+{
+ "service": "lyft",
+ "objective": "reg:absoluteerror",
+ "trees": 2254,
+ "val_mae": 4.309207819829568,
+ "candidates": [
+  {
+   "objective": "reg:squarederror",
+   "trees": 1565,
+   "val_mae": 4.352433955935422
+  },
+  {
+   "objective": "count:poisson",
+   "trees": 2109,
+   "val_mae": 4.318749784837034
+  },
+  {
+   "objective": "reg:tweedie",
+   "trees": 1906,
+   "val_mae": 4.3247883304730905
+  },
+  {
+   "objective": "reg:absoluteerror",
+   "trees": 2254,
+   "val_mae": 4.309207819829568
+  }
+ ],
+ "minutes": 16.741142412026722
+}
